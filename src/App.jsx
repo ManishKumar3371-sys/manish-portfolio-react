@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import profile from "./assets/profile.png";
 import "./App.css";
 import ManishAI from "./components/ManishAI/ManishAI";
+import VisitorTracker from "./components/VisitorTracker/VisitorTracker";
 
 
 
@@ -42,7 +43,7 @@ Message: ${callRequest.message}`
   
 
   window.location.href =
-    `mailto:mk80909596@gmail.com?subject=${subject}&body=${body}`;
+    `mailto:kumarmanish99186161@gmail.com?subject=${subject}&body=${body}`;
 };
   const skills = [
     "Java",
@@ -723,7 +724,7 @@ Message: ${callRequest.message}`
           </p>
 
 <div className="social-links contact-links">
-  <a href="mailto:mk80909596@gmail.com">
+  <a href="mailto:kumarmanish99186161@gmail.com">
     Email Me ↗
   </a>
 
@@ -748,7 +749,7 @@ Message: ${callRequest.message}`
       </main>
 
             <footer>
-        <p>© {new Date().getFullYear()} Manish Kumar</p>
+        <p>© {new Date().getFullYear()} Manish Kumar <VisitorTracker /></p>
         <p>Designed & built with React.</p>
       </footer>
 
