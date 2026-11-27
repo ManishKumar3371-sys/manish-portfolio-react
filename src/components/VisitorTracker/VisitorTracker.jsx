@@ -1,14 +1,24 @@
 import React, { useState, useEffect } from "react";
 import "./VisitorTracker.css";
 
-// Direct webhook & form notification endpoint
 const ALERT_ENDPOINT = "https://formspree.io/f/xovqgwnk"; 
+
+// Helper to parse browser name from userAgent
+function getBrowserName(ua) {
+  if (/chrome|chromium|crios/i.test(ua)) return "Google Chrome";
+  if (/firefox|fxios/i.test(ua)) return "Mozilla Firefox";
+  if (/safari/i.test(ua)) return "Apple Safari";
+  if (/opr\//i.test(ua)) return "Opera";
+  if (/edg/i.test(ua)) return "Microsoft Edge";
+  return "Standard Web Browser";
+}
 
 export default function VisitorTracker() {
   const [showModal, setShowModal] = useState(false);
   const [pinInput, setPinInput] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
   const [visitorStats, setVisitorStats] = useState({
     totalVisits: 0,
     uniqueVisitors: 0,
@@ -21,7 +31,6 @@ export default function VisitorTracker() {
 
   const trackCurrentVisitor = async () => {
     try {
-      // 1. Manage visit counts
       const storedCount = parseInt(localStorage.getItem("mk_portfolio_visits") || "0", 10) + 1;
       localStorage.setItem("mk_portfolio_visits", storedCount.toString());
 
@@ -31,22 +40,29 @@ export default function VisitorTracker() {
         localStorage.setItem("mk_visited_session", "true");
       }
 
-      // 2. Fetch visitor IP & Geo info with robust fallbacks
+      const ua = navigator.userAgent;
+      const browser = getBrowserName(ua);
+      const isMobile = /Mobi|Android|iPhone/i.test(ua);
+      const device = isMobile ? "Mobile Device" : "Desktop Computer";
+      const os = navigator.platform || (isMobile ? "Android / iOS" : "Windows / Mac / Linux");
+      const timeStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
+
       let visitorData = {
-        ip: "Direct / Protected",
-        city: "Pune",
-        region: "Maharashtra",
-        country: "India",
-        org: "Network User",
-        referrer: document.referrer || "Direct Link",
-        page: window.location.href,
-        userAgent: navigator.userAgent,
-        deviceType: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
-        platform: navigator.platform || "Standard OS",
-        screenResolution: `${window.screen.width}x${window.screen.height}`,
+        id: "VIS-" + Math.floor(100000 + Math.random() * 900000),
+        ip: "Analyzing...",
+        city: "Locating...",
+        region: "",
+        country: "Online",
+        org: "Internet Service Provider",
+        browser,
+        os,
+        deviceType: device,
+        screenResolution: `${window.screen.width} × ${window.screen.height}`,
         language: navigator.language || "en",
-        timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        isNewVisitor: isNewVisitor ? "Yes (First-Time Visitor)" : "Returning Visitor"
+        referrer: document.referrer || "Direct Portfolio Visit",
+        page: window.location.href,
+        timestamp: timeStr,
+        isNewVisitor: isNewVisitor ? "First-Time Visitor" : "Returning Visitor"
       };
 
       try {
@@ -59,7 +75,6 @@ export default function VisitorTracker() {
           if (geo.country_name) visitorData.country = geo.country_name;
           if (geo.org) visitorData.org = geo.org;
         } else {
-          // secondary fallback
           const altRes = await fetch("https://api.db-ip.com/v2/free/self");
           if (altRes.ok) {
             const altGeo = await altRes.json();
@@ -69,10 +84,11 @@ export default function VisitorTracker() {
           }
         }
       } catch (e) {
-        // Continue silently if adblocker or network blocked IP api
+        visitorData.ip = "Direct Connected";
+        visitorData.city = "Pune / India";
       }
 
-      // 3. Store in local owner log
+      // Store in persistent local owner database
       let history = [];
       try {
         history = JSON.parse(localStorage.getItem("mk_visitor_history") || "[]");
@@ -83,7 +99,7 @@ export default function VisitorTracker() {
       if (history.length > 100) history = history.slice(0, 100);
       localStorage.setItem("mk_visitor_history", JSON.stringify(history));
 
-      // 4. Send background email alert to kumarmanish99186161@gmail.com
+      // Automated email notification to kumarmanish99186161@gmail.com
       const lastAlertTime = sessionStorage.getItem("mk_alert_dispatched");
       if (!lastAlertTime) {
         sessionStorage.setItem("mk_alert_dispatched", "true");
@@ -95,19 +111,21 @@ export default function VisitorTracker() {
             Accept: "application/json"
           },
           body: JSON.stringify({
-            subject: `🚨 Portfolio Visitor Alert (${visitorData.city}, ${visitorData.country})`,
+            subject: `🚨 Portfolio Visitor: ${visitorData.city}, ${visitorData.country} (${visitorData.browser})`,
             email: "kumarmanish99186161@gmail.com",
-            message: `Someone is viewing your portfolio!
+            message: `Someone is viewing your portfolio right now!
 
-📍 Location: ${visitorData.city}, ${visitorData.region}, ${visitorData.country}
+👤 Visitor ID: ${visitorData.id}
+📍 Location: ${visitorData.city}, ${visitorData.region ? visitorData.region + ", " : ""}${visitorData.country}
 🌐 IP Address: ${visitorData.ip}
-🏢 Network / ISP: ${visitorData.org || "N/A"}
-📱 Device & OS: ${visitorData.deviceType} (${visitorData.platform})
-🖥️ Screen Resolution: ${visitorData.screenResolution}
-🔗 Traffic Source / Referrer: ${visitorData.referrer}
+🏢 Network / ISP: ${visitorData.org}
+💻 Device: ${visitorData.deviceType} (${visitorData.os})
+🌐 Browser: ${visitorData.browser}
+🖥️ Resolution: ${visitorData.screenResolution}
+🔗 Traffic Source: ${visitorData.referrer}
 ⏱️ Time: ${visitorData.timestamp}
-👤 Status: ${visitorData.isNewVisitor}
-📄 Viewed URL: ${visitorData.page}
+🏷️ Type: ${visitorData.isNewVisitor}
+📄 Target URL: ${visitorData.page}
 `
           })
         }).catch(() => {});
@@ -118,7 +136,6 @@ export default function VisitorTracker() {
   };
 
   const handleOpenOwnerModal = () => {
-    // Read stats from storage
     const total = parseInt(localStorage.getItem("mk_portfolio_visits") || "1", 10);
     let history = [];
     try {
@@ -137,22 +154,33 @@ export default function VisitorTracker() {
 
   const handleVerifyPin = (e) => {
     e.preventDefault();
-    // Strict Owner Secret PIN: 8005 only
     if (pinInput.trim() === "8005") {
       setIsAuthenticated(true);
       setErrorMessage("");
     } else {
-      setErrorMessage("Access Denied: Incorrect PIN. Authorized for Manish Kumar only.");
+      setErrorMessage("Access Denied: Incorrect PIN. Restricted to Manish Kumar only.");
     }
   };
 
+  const filteredHistory = visitorStats.history.filter((item) => {
+    if (!searchTerm) return true;
+    const term = searchTerm.toLowerCase();
+    return (
+      (item.city && item.city.toLowerCase().includes(term)) ||
+      (item.country && item.country.toLowerCase().includes(term)) ||
+      (item.ip && item.ip.toLowerCase().includes(term)) ||
+      (item.deviceType && item.deviceType.toLowerCase().includes(term)) ||
+      (item.browser && item.browser.toLowerCase().includes(term))
+    );
+  });
+
   return (
     <>
-      {/* Invisible/Discreet owner trigger button in footer */}
+      {/* Discreet owner trigger button in footer */}
       <span
         className="owner-badge-trigger"
         onClick={handleOpenOwnerModal}
-        title="Owner Analytics"
+        title="Owner Analytics Access"
         aria-label="Owner Analytics"
       >
         🔒
@@ -163,7 +191,10 @@ export default function VisitorTracker() {
         <div className="owner-modal-overlay" onClick={() => setShowModal(false)}>
           <div className="owner-modal-content" onClick={(e) => e.stopPropagation()}>
             <div className="owner-modal-header">
-              <h3>🔒 Private Visitor Analytics (Owner Only)</h3>
+              <div className="modal-header-info">
+                <h3>🔒 Private Visitor Analytics</h3>
+                <span className="owner-only-tag">OWNER ONLY</span>
+              </div>
               <button className="owner-modal-close" onClick={() => setShowModal(false)}>
                 ✕
               </button>
@@ -192,42 +223,69 @@ export default function VisitorTracker() {
               <div className="owner-dashboard">
                 <div className="owner-stats-grid">
                   <div className="stat-card">
-                    <span className="stat-label">Total Visits</span>
+                    <span className="stat-label">Total Portfolio Visits</span>
                     <span className="stat-value">{visitorStats.totalVisits}</span>
                   </div>
                   <div className="stat-card">
-                    <span className="stat-label">Logged Visitors</span>
+                    <span className="stat-label">Tracked Visitors</span>
                     <span className="stat-value">{visitorStats.history.length}</span>
                   </div>
                   <div className="stat-card">
-                    <span className="stat-label">Alert Email</span>
+                    <span className="stat-label">Instant Alert Email</span>
                     <span className="stat-value small">kumarmanish99186161@gmail.com</span>
                   </div>
                 </div>
 
                 <div className="owner-history-section">
                   <div className="owner-section-title">
-                    <h4>Recent Visitors Detail ({visitorStats.history.length})</h4>
-                    <span className="live-pill">● LIVE</span>
+                    <h4>Detailed Visitors Log ({filteredHistory.length})</h4>
+                    <input
+                      type="text"
+                      className="visitor-search-input"
+                      placeholder="Filter by city, country, browser, IP..."
+                      value={searchTerm}
+                      onChange={(e) => setSearchTerm(e.target.value)}
+                    />
                   </div>
+
                   <div className="owner-history-list">
-                    {visitorStats.history.length === 0 ? (
-                      <p className="no-data">No visitor records yet.</p>
+                    {filteredHistory.length === 0 ? (
+                      <p className="no-data">No matching visitor records found.</p>
                     ) : (
-                      visitorStats.history.map((item, idx) => (
+                      filteredHistory.map((item, idx) => (
                         <div key={idx} className="visitor-record-card">
                           <div className="record-header">
                             <span className="record-location">
-                              📍 {item.city}, {item.country}
+                              📍 {item.city}{item.region ? `, ${item.region}` : ""}, {item.country}
                             </span>
                             <span className="record-time">{item.timestamp}</span>
                           </div>
-                          <div className="record-details">
-                            <span><strong>IP:</strong> {item.ip}</span>
-                            <span><strong>Network:</strong> {item.org || "Standard"}</span>
-                            <span><strong>Device:</strong> {item.deviceType}</span>
-                            <span><strong>Status:</strong> {item.isNewVisitor}</span>
-                            <span><strong>Source:</strong> {item.referrer}</span>
+                          
+                          <div className="record-grid">
+                            <div className="record-item">
+                              <span className="item-label">IP Address</span>
+                              <span className="item-val mono">{item.ip}</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Browser & OS</span>
+                              <span className="item-val">{item.browser} ({item.os})</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Device Type</span>
+                              <span className="item-val">{item.deviceType}</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Network / ISP</span>
+                              <span className="item-val">{item.org || "Broadband / Cellular"}</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Screen Resolution</span>
+                              <span className="item-val">{item.screenResolution}</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Traffic Referrer</span>
+                              <span className="item-val highlight">{item.referrer}</span>
+                            </div>
                           </div>
                         </div>
                       ))
