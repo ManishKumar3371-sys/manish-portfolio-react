@@ -39,6 +39,39 @@ app.get("/", (req, res) => {
   });
 });
 
+// Visitor Tracker Endpoint (Logs visitor & forwards notification)
+const visitorsLog = [];
+
+app.post("/api/track-visitor", (req, res) => {
+  try {
+    const visitor = req.body || {};
+    const clientIp = req.headers["x-forwarded-for"]?.split(",")[0] || req.socket?.remoteAddress || "Unknown";
+    
+    const enrichedVisitor = {
+      ...visitor,
+      serverReceivedAt: new Date().toISOString(),
+      clientIp
+    };
+
+    visitorsLog.unshift(enrichedVisitor);
+    if (visitorsLog.length > 200) visitorsLog.pop();
+
+    console.log(`[VISITOR ALERT] ${enrichedVisitor.city || "Online"}, ${enrichedVisitor.country || ""} via ${enrichedVisitor.browser || "Browser"}`);
+
+    return res.json({ success: true, count: visitorsLog.length });
+  } catch (err) {
+    return res.status(500).json({ error: "Failed to record visitor" });
+  }
+});
+
+app.get("/api/visitors", (req, res) => {
+  const pin = req.query?.pin;
+  if (pin !== "8005") {
+    return res.status(403).json({ error: "Unauthorized" });
+  }
+  return res.json({ total: visitorsLog.length, visitors: visitorsLog });
+});
+
 app.post("/api/chat", async (req, res) => {
 
 function getFallbackReply(message) {

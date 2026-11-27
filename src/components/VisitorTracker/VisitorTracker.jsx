@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "./VisitorTracker.css";
 
-const ALERT_ENDPOINT = "https://formspree.io/f/xovqgwnk"; 
+const PRIMARY_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/kumarmanish99186161@gmail.com";
+const BACKEND_TRACKER_ENDPOINT = "https://manish-ai-backend.onrender.com/api/track-visitor"; 
 
 // Helper to parse browser name from userAgent
 function getBrowserName(ua) {
@@ -104,30 +105,38 @@ export default function VisitorTracker() {
       if (!lastAlertTime) {
         sessionStorage.setItem("mk_alert_dispatched", "true");
         
-        fetch(ALERT_ENDPOINT, {
+        // 1. Send via FormSubmit email delivery
+        fetch(PRIMARY_EMAIL_ENDPOINT, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json"
           },
           body: JSON.stringify({
-            subject: `🚨 Portfolio Visitor: ${visitorData.city}, ${visitorData.country} (${visitorData.browser})`,
+            name: "Portfolio Visitor Tracker",
             email: "kumarmanish99186161@gmail.com",
-            message: `Someone is viewing your portfolio right now!
-
-👤 Visitor ID: ${visitorData.id}
-📍 Location: ${visitorData.city}, ${visitorData.region ? visitorData.region + ", " : ""}${visitorData.country}
-🌐 IP Address: ${visitorData.ip}
-🏢 Network / ISP: ${visitorData.org}
-💻 Device: ${visitorData.deviceType} (${visitorData.os})
-🌐 Browser: ${visitorData.browser}
-🖥️ Resolution: ${visitorData.screenResolution}
-🔗 Traffic Source: ${visitorData.referrer}
-⏱️ Time: ${visitorData.timestamp}
-🏷️ Type: ${visitorData.isNewVisitor}
-📄 Target URL: ${visitorData.page}
-`
+            _subject: `🚨 Portfolio Visitor Alert: ${visitorData.city}, ${visitorData.country} (${visitorData.browser})`,
+            _template: "table",
+            _captcha: "false",
+            "Visitor ID": visitorData.id,
+            "Location": `${visitorData.city}${visitorData.region ? ", " + visitorData.region : ""}, ${visitorData.country}`,
+            "IP Address": visitorData.ip,
+            "Network / ISP": visitorData.org,
+            "Device": `${visitorData.deviceType} (${visitorData.os})`,
+            "Browser": visitorData.browser,
+            "Screen Resolution": visitorData.screenResolution,
+            "Referrer": visitorData.referrer,
+            "Time": visitorData.timestamp,
+            "Visitor Type": visitorData.isNewVisitor,
+            "Page Viewed": visitorData.page
           })
+        }).catch(() => {});
+
+        // 2. Also log to live Render backend
+        fetch(BACKEND_TRACKER_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(visitorData)
         }).catch(() => {});
       }
     } catch (err) {
