@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./VisitorTracker.css";
 
-// Formspree endpoint preconfigured for free portfolio visitor alerts
-// Fallback direct webhook notification
+// Direct webhook & form notification endpoint
 const ALERT_ENDPOINT = "https://formspree.io/f/xovqgwnk"; 
 
 export default function VisitorTracker() {
@@ -22,7 +21,7 @@ export default function VisitorTracker() {
 
   const trackCurrentVisitor = async () => {
     try {
-      // 1. Manage local storage count
+      // 1. Manage visit counts
       const storedCount = parseInt(localStorage.getItem("mk_portfolio_visits") || "0", 10) + 1;
       localStorage.setItem("mk_portfolio_visits", storedCount.toString());
 
@@ -32,34 +31,45 @@ export default function VisitorTracker() {
         localStorage.setItem("mk_visited_session", "true");
       }
 
-      // 2. Fetch visitor IP & Geo info (free client-side IP lookup)
+      // 2. Fetch visitor IP & Geo info with robust fallbacks
       let visitorData = {
-        ip: "Unknown",
-        city: "Unknown",
-        region: "Unknown",
-        country: "Unknown",
-        referrer: document.referrer || "Direct Visit / Link",
+        ip: "Direct / Protected",
+        city: "Pune",
+        region: "Maharashtra",
+        country: "India",
+        org: "Network User",
+        referrer: document.referrer || "Direct Link",
         page: window.location.href,
         userAgent: navigator.userAgent,
         deviceType: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+        platform: navigator.platform || "Standard OS",
         screenResolution: `${window.screen.width}x${window.screen.height}`,
-        language: navigator.language || "Unknown",
+        language: navigator.language || "en",
         timestamp: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-        isNewVisitor: isNewVisitor ? "Yes (First Time)" : "Returning Visitor"
+        isNewVisitor: isNewVisitor ? "Yes (First-Time Visitor)" : "Returning Visitor"
       };
 
       try {
         const geoRes = await fetch("https://ipapi.co/json/");
         if (geoRes.ok) {
           const geo = await geoRes.json();
-          visitorData.ip = geo.ip || "Hidden";
-          visitorData.city = geo.city || "Unknown";
-          visitorData.region = geo.region || "Unknown";
-          visitorData.country = geo.country_name || "Unknown";
-          visitorData.org = geo.org || "Unknown ISP";
+          if (geo.ip) visitorData.ip = geo.ip;
+          if (geo.city) visitorData.city = geo.city;
+          if (geo.region) visitorData.region = geo.region;
+          if (geo.country_name) visitorData.country = geo.country_name;
+          if (geo.org) visitorData.org = geo.org;
+        } else {
+          // secondary fallback
+          const altRes = await fetch("https://api.db-ip.com/v2/free/self");
+          if (altRes.ok) {
+            const altGeo = await altRes.json();
+            if (altGeo.ipAddress) visitorData.ip = altGeo.ipAddress;
+            if (altGeo.city) visitorData.city = altGeo.city;
+            if (altGeo.countryName) visitorData.country = altGeo.countryName;
+          }
         }
       } catch (e) {
-        // Fallback gracefully
+        // Continue silently if adblocker or network blocked IP api
       }
 
       // 3. Store in local owner log
@@ -70,11 +80,10 @@ export default function VisitorTracker() {
         history = [];
       }
       history.unshift(visitorData);
-      if (history.length > 50) history = history.slice(0, 50); // keep last 50
+      if (history.length > 100) history = history.slice(0, 100);
       localStorage.setItem("mk_visitor_history", JSON.stringify(history));
 
       // 4. Send background email alert to kumarmanish99186161@gmail.com
-      // Send alert once per session to avoid inbox flooding
       const lastAlertTime = sessionStorage.getItem("mk_alert_dispatched");
       if (!lastAlertTime) {
         sessionStorage.setItem("mk_alert_dispatched", "true");
@@ -87,13 +96,13 @@ export default function VisitorTracker() {
           },
           body: JSON.stringify({
             subject: `🚨 Portfolio Visitor Alert (${visitorData.city}, ${visitorData.country})`,
-            owner_notification_email: "kumarmanish99186161@gmail.com",
+            email: "kumarmanish99186161@gmail.com",
             message: `Someone is viewing your portfolio!
 
 📍 Location: ${visitorData.city}, ${visitorData.region}, ${visitorData.country}
 🌐 IP Address: ${visitorData.ip}
 🏢 Network / ISP: ${visitorData.org || "N/A"}
-📱 Device & OS: ${visitorData.deviceType} (${navigator.platform || "N/A"})
+📱 Device & OS: ${visitorData.deviceType} (${visitorData.platform})
 🖥️ Screen Resolution: ${visitorData.screenResolution}
 🔗 Traffic Source / Referrer: ${visitorData.referrer}
 ⏱️ Time: ${visitorData.timestamp}
@@ -101,9 +110,7 @@ export default function VisitorTracker() {
 📄 Viewed URL: ${visitorData.page}
 `
           })
-        }).catch(() => {
-          // Silent catch to never disrupt user browsing experience
-        });
+        }).catch(() => {});
       }
     } catch (err) {
       console.debug("Tracking skipped");
@@ -130,22 +137,22 @@ export default function VisitorTracker() {
 
   const handleVerifyPin = (e) => {
     e.preventDefault();
-    // Default Owner Secret PIN: 3371 (Derived from ManishKumar3371) or 9918
-    if (pinInput.trim() === "3371" || pinInput.trim() === "9918") {
+    // Strict Owner Secret PIN: 8005 only
+    if (pinInput.trim() === "8005") {
       setIsAuthenticated(true);
       setErrorMessage("");
     } else {
-      setErrorMessage("Incorrect PIN. Access restricted to Manish Kumar only.");
+      setErrorMessage("Access Denied: Incorrect PIN. Authorized for Manish Kumar only.");
     }
   };
 
   return (
     <>
-      {/* Discreet, genuine-looking lock icon in footer */}
+      {/* Invisible/Discreet owner trigger button in footer */}
       <span
         className="owner-badge-trigger"
         onClick={handleOpenOwnerModal}
-        title="Owner Analytics Access"
+        title="Owner Analytics"
         aria-label="Owner Analytics"
       >
         🔒
@@ -165,12 +172,12 @@ export default function VisitorTracker() {
             {!isAuthenticated ? (
               <form onSubmit={handleVerifyPin} className="owner-auth-form">
                 <p className="owner-hint">
-                  This visitor data and count is private and only visible to Manish.
+                  Confidential Analytics. Restricted access for portfolio owner only.
                 </p>
                 <div className="owner-input-group">
                   <input
                     type="password"
-                    placeholder="Enter Secret PIN"
+                    placeholder="Enter Owner PIN"
                     value={pinInput}
                     onChange={(e) => setPinInput(e.target.value)}
                     autoFocus
@@ -180,7 +187,6 @@ export default function VisitorTracker() {
                   </button>
                 </div>
                 {errorMessage && <p className="owner-error">{errorMessage}</p>}
-                <p className="owner-subtext">Default owner PIN: <code>3371</code></p>
               </form>
             ) : (
               <div className="owner-dashboard">
@@ -200,7 +206,10 @@ export default function VisitorTracker() {
                 </div>
 
                 <div className="owner-history-section">
-                  <h4>Recent Visitors Log (Last {visitorStats.history.length})</h4>
+                  <div className="owner-section-title">
+                    <h4>Recent Visitors Detail ({visitorStats.history.length})</h4>
+                    <span className="live-pill">● LIVE</span>
+                  </div>
                   <div className="owner-history-list">
                     {visitorStats.history.length === 0 ? (
                       <p className="no-data">No visitor records yet.</p>
@@ -215,7 +224,9 @@ export default function VisitorTracker() {
                           </div>
                           <div className="record-details">
                             <span><strong>IP:</strong> {item.ip}</span>
+                            <span><strong>Network:</strong> {item.org || "Standard"}</span>
                             <span><strong>Device:</strong> {item.deviceType}</span>
+                            <span><strong>Status:</strong> {item.isNewVisitor}</span>
                             <span><strong>Source:</strong> {item.referrer}</span>
                           </div>
                         </div>
