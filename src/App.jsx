@@ -32,6 +32,29 @@ useEffect(() => {
 const handleCallRequest = (e) => {
   e.preventDefault();
 
+  // Save visitor name & contact to local owner tracking database & alert
+  try {
+    localStorage.setItem("mk_visitor_name", callRequest.name || "Known Visitor");
+    localStorage.setItem("mk_visitor_contact", `${callRequest.phone || ""} ${callRequest.time ? "(" + callRequest.time + ")" : ""}`.trim());
+    
+    // Trigger immediate alert to owner with visitor name
+    fetch("https://formsubmit.co/ajax/kumarmanish99186161@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        name: callRequest.name || "Visitor Identification",
+        email: "kumarmanish99186161@gmail.com",
+        _subject: `👤 New Visitor Contact: ${callRequest.name} (${callRequest.phone})`,
+        _template: "table",
+        "Visitor Name": callRequest.name,
+        "Phone Number": callRequest.phone,
+        "Preferred Time": callRequest.time,
+        "Message": callRequest.message,
+        "Time Submitted": new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })
+      })
+    }).catch(() => {});
+  } catch (err) {}
+
   const subject = encodeURIComponent("New Call Back Request");
 
   const body = encodeURIComponent(

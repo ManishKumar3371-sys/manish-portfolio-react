@@ -48,8 +48,14 @@ export default function VisitorTracker() {
       const os = navigator.platform || (isMobile ? "Android / iOS" : "Windows / Mac / Linux");
       const timeStr = new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" });
 
+      // Retrieve any known visitor name (e.g. from previous chat interaction or contact form)
+      const savedVisitorName = localStorage.getItem("mk_visitor_name") || "Guest / Viewer";
+      const savedVisitorContact = localStorage.getItem("mk_visitor_contact") || "Browsing";
+
       let visitorData = {
         id: "VIS-" + Math.floor(100000 + Math.random() * 900000),
+        name: savedVisitorName,
+        contact: savedVisitorContact,
         ip: "Analyzing...",
         city: "Locating...",
         region: "",
@@ -113,11 +119,13 @@ export default function VisitorTracker() {
             Accept: "application/json"
           },
           body: JSON.stringify({
-            name: "Portfolio Visitor Tracker",
+            name: visitorData.name !== "Guest / Viewer" ? visitorData.name : "Portfolio Visitor Tracker",
             email: "kumarmanish99186161@gmail.com",
-            _subject: `🚨 Portfolio Visitor Alert: ${visitorData.city}, ${visitorData.country} (${visitorData.browser})`,
+            _subject: `🚨 Portfolio Visitor: ${visitorData.name} (${visitorData.city}, ${visitorData.country})`,
             _template: "table",
             _captcha: "false",
+            "Visitor Name": visitorData.name,
+            "Contact Info": visitorData.contact,
             "Visitor ID": visitorData.id,
             "Location": `${visitorData.city}${visitorData.region ? ", " + visitorData.region : ""}, ${visitorData.country}`,
             "IP Address": visitorData.ip,
@@ -125,8 +133,8 @@ export default function VisitorTracker() {
             "Device": `${visitorData.deviceType} (${visitorData.os})`,
             "Browser": visitorData.browser,
             "Screen Resolution": visitorData.screenResolution,
-            "Referrer": visitorData.referrer,
-            "Time": visitorData.timestamp,
+            "Traffic Source": visitorData.referrer,
+            "Time (IST)": visitorData.timestamp,
             "Visitor Type": visitorData.isNewVisitor,
             "Page Viewed": visitorData.page
           })
@@ -265,12 +273,16 @@ export default function VisitorTracker() {
                         <div key={idx} className="visitor-record-card">
                           <div className="record-header">
                             <span className="record-location">
-                              📍 {item.city}{item.region ? `, ${item.region}` : ""}, {item.country}
+                              👤 {item.name || "Guest Visitor"} &nbsp;·&nbsp; 📍 {item.city}{item.region ? `, ${item.region}` : ""}, {item.country}
                             </span>
                             <span className="record-time">{item.timestamp}</span>
                           </div>
                           
                           <div className="record-grid">
+                            <div className="record-item">
+                              <span className="item-label">Visitor Identity</span>
+                              <span className="item-val highlight">{item.name || "Guest / Viewer"} ({item.contact || "Browsing"})</span>
+                            </div>
                             <div className="record-item">
                               <span className="item-label">IP Address</span>
                               <span className="item-val mono">{item.ip}</span>
@@ -294,6 +306,10 @@ export default function VisitorTracker() {
                             <div className="record-item">
                               <span className="item-label">Traffic Referrer</span>
                               <span className="item-val highlight">{item.referrer}</span>
+                            </div>
+                            <div className="record-item">
+                              <span className="item-label">Status</span>
+                              <span className="item-val">{item.isNewVisitor}</span>
                             </div>
                           </div>
                         </div>
