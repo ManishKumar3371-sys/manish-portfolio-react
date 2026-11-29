@@ -453,25 +453,44 @@ Message: ${callRequest.message}`
           </div>
 
           <div className="project-card">
-        <div className="project-top">
-          <span className="project-tag">FINAL YEAR PROJECT</span>
-          <span className="project-number">04</span>
-          </div>
+            <div className="project-top">
+              <span className="project-tag">FINAL YEAR B.E. CAPSTONE</span>
+              <span className="project-number">04</span>
+            </div>
 
-           <h3>
-           Personalised Cancer Treatment Using Machine Learning on Genetic Data
+            <h3>
+              OncoPrecision CDRS – Personalised Cancer Treatment Using ML
             </h3>
 
-          <p>
-          An AI-driven healthcare project that uses machine learning
-          and genetic data analysis to explore personalised cancer
-          treatment recommendations. The project aims to identify
-          patterns in genetic profiles and support treatment decision-making.
-         </p>
+            <p>
+              An enterprise precision oncology clinical decision support system applying machine learning 
+              and NLP (TF-IDF + Gradient Boosted Trees) to evaluate genetic mutations across 9 MSKCC classes, 
+              predict molecular pathogenicity, and recommend FDA-approved targeted therapies with Tumor Board PDF reporting.
+            </p>
 
-         <div className="project-tech">
-          Machine Learning · Python · Genetic Data Analysis
-           </div>
+            <div className="project-tech">
+              Python · FastAPI · Scikit-Learn · Gradient Boosting · TF-IDF · NumPy · MSKCC / OncoKB
+            </div>
+
+            <div className="project-links">
+              <a
+                href="https://personalised-cancer-treatment-ml.onrender.com"
+                target="_blank"
+                rel="noreferrer"
+                className="project-link project-link-primary"
+              >
+                Live Demo ↗
+              </a>
+
+              <a
+                href="https://github.com/ManishKumar3371-sys/personalised-cancer-treatment-ml"
+                target="_blank"
+                rel="noreferrer"
+                className="project-link"
+              >
+                GitHub Source Code ↗
+              </a>
+            </div>
           </div>
         
 

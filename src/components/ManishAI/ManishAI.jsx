@@ -38,11 +38,12 @@ const PORTFOLIO_KNOWLEDGE = [
 3. **Biometric Electronic Voting System & Cryptographic Ledger**:
    - Secure voting concept utilizing multi-modal biometric authentication and immutable audit logging.
 
-4. **ModelWatch**:
-   - ML model monitoring platform for dataset validation, data drift detection, and house price prediction.
+4. **OncoPrecision CDRS – Personalised Cancer Treatment Using ML**:
+   - Final Year B.E. capstone project: AI-driven precision oncology decision support system analyzing mutation biomarkers across 9 MSKCC classes to recommend FDA-approved targeted therapies.
+   - [Live Demo](https://personalised-cancer-treatment-ml.onrender.com) · [GitHub](https://github.com/ManishKumar3371-sys/personalised-cancer-treatment-ml)
 
-5. **Personalised Cancer Treatment ML**:
-   - AI healthcare research project analyzing genetic profiles to support treatment recommendations.`
+5. **ModelWatch**:
+   - ML model monitoring platform for dataset validation, data drift detection, and house price prediction.`
   },
   {
     triggers: ["experience", "intern", "internship", "job", "worked", "company"],
