@@ -111,9 +111,10 @@ function getFallbackReply(message) {
   if (
     question.includes("contact") ||
     question.includes("email") ||
+    question.includes("telegram") ||
     question.includes("reach")
   ) {
-    return "You can contact Manish at manishpal3371@gmail.com. You can also connect with him on LinkedIn: https://www.linkedin.com/in/manish-kumar-bb213b337/ or GitHub: https://github.com/ManishKumar3371-sys";
+    return "You can contact Manish at manishpal3371@gmail.com or on Telegram at https://t.me/manish3371 (@manish3371). You can also connect with him on LinkedIn: https://www.linkedin.com/in/manish-kumar-bb213b337/ or GitHub: https://github.com/ManishKumar3371-sys";
   }
 
   if (
@@ -197,6 +198,9 @@ https://www.linkedin.com/in/manish-kumar-bb213b337/
 
 Email:
 manishpal3371@gmail.com
+
+Telegram:
+https://t.me/manish3371 (@manish3371)
 
 Instructions:
 - Be friendly, professional and concise.

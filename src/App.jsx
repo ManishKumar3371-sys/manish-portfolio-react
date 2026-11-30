@@ -763,6 +763,14 @@ Message: ${callRequest.message}`
   </a>
 
   <a
+    href="https://t.me/manish3371"
+    target="_blank"
+    rel="noreferrer"
+  >
+    Telegram ↗
+  </a>
+
+  <a
     href="https://www.linkedin.com/in/manish-kumar-bb213b337/"
     target="_blank"
     rel="noreferrer"
