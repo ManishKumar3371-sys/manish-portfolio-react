@@ -1,5 +1,5 @@
 # MANISH KUMAR
-**Pune, Maharashtra, India** | [mk80909596@gmail.com](mailto:mk80909596@gmail.com)  
+**Pune, Maharashtra, India** | [manishpal3371@gmail.com](mailto:manishpal3371@gmail.com)  
 [LinkedIn](https://www.linkedin.com/in/manish-kumar-bb213b337/) | [GitHub](https://github.com/ManishKumar3371-sys) | [Portfolio](https://manish-portfolio-react-ten.vercel.app/)
 
 ---

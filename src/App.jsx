@@ -38,12 +38,12 @@ const handleCallRequest = (e) => {
     localStorage.setItem("mk_visitor_contact", `${callRequest.phone || ""} ${callRequest.time ? "(" + callRequest.time + ")" : ""}`.trim());
     
     // Trigger immediate alert to owner with visitor name
-    fetch("https://formsubmit.co/ajax/kumarmanish99186161@gmail.com", {
+    fetch("https://formsubmit.co/ajax/manishpal3371@gmail.com", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         name: callRequest.name || "Visitor Identification",
-        email: "kumarmanish99186161@gmail.com",
+        email: "manishpal3371@gmail.com",
         _subject: `👤 New Visitor Contact: ${callRequest.name} (${callRequest.phone})`,
         _template: "table",
         "Visitor Name": callRequest.name,
@@ -66,7 +66,7 @@ Message: ${callRequest.message}`
   
 
   window.location.href =
-    `mailto:kumarmanish99186161@gmail.com?subject=${subject}&body=${body}`;
+    `mailto:manishpal3371@gmail.com?subject=${subject}&body=${body}`;
 };
   const skills = [
     "Java",
@@ -766,7 +766,7 @@ Message: ${callRequest.message}`
           </p>
 
 <div className="social-links contact-links">
-  <a href="mailto:kumarmanish99186161@gmail.com">
+  <a href="mailto:manishpal3371@gmail.com">
     Email Me ↗
   </a>
 

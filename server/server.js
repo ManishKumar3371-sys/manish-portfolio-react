@@ -113,7 +113,7 @@ function getFallbackReply(message) {
     question.includes("email") ||
     question.includes("reach")
   ) {
-    return "You can contact Manish at kumarmanish99186161@gmail.com. You can also connect with him on LinkedIn: https://www.linkedin.com/in/manish-kumar-bb213b337/ or GitHub: https://github.com/ManishKumar3371-sys";
+    return "You can contact Manish at manishpal3371@gmail.com. You can also connect with him on LinkedIn: https://www.linkedin.com/in/manish-kumar-bb213b337/ or GitHub: https://github.com/ManishKumar3371-sys";
   }
 
   if (
@@ -196,7 +196,7 @@ LinkedIn:
 https://www.linkedin.com/in/manish-kumar-bb213b337/
 
 Email:
-kumarmanish99186161@gmail.com
+manishpal3371@gmail.com
 
 Instructions:
 - Be friendly, professional and concise.
