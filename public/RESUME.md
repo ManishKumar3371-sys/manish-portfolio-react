@@ -1,4 +1,4 @@
-# MANISH KUMAR
+ï»¿# MANISH KUMAR
 **Pune, Maharashtra, India** | [manishpal3371@gmail.com](mailto:manishpal3371@gmail.com)  
 [LinkedIn](https://www.linkedin.com/in/manish-kumar-bb213b337/) | [GitHub](https://github.com/ManishKumar3371-sys) | [Portfolio](https://manish-portfolio-react-ten.vercel.app/)
 
@@ -27,14 +27,14 @@ Computer Engineering undergraduate at Savitribai Phule Pune University (SPPU) wi
 ---
 
 ### WORK EXPERIENCE
-**Web Development Intern** — *Fusion Loop Solution*  
-*Dec 2025 – Mar 2026 | Remote / Pune*  
+**Software Engineering Intern** â€” *Fusion Loop Solution*  
+*Dec 2025 â€“ Mar 2026 | Remote / Pune*  
 - Engineered responsive, accessible front-end interfaces using HTML5, modern CSS, and vanilla JavaScript.  
 - Optimized web page usability, streamlined component modularity, and improved browser rendering performance.  
 - Collaborated on client-facing feature implementations aligning with engineering standards and agile cycles.  
 
-**Web Development Intern** — *Coding Savvy*  
-*Dec 2024 – Jan 2025 | Remote*  
+**Web Development Intern** â€” *Coding Savvy*  
+*Dec 2024 â€“ Jan 2025 | Remote*  
 - Constructed responsive multi-page web templates using HTML, CSS, JavaScript, and Bootstrap frameworks.  
 - Enhanced mobile navigation adaptability and cross-browser consistency across handheld and desktop viewports.  
 
@@ -54,12 +54,12 @@ Computer Engineering undergraduate at Savitribai Phule Pune University (SPPU) wi
 - Implemented an automated HTTP response security header auditor and full FIRST.org CVSS v3.1 base scoring calculator.  
 - Structured audit finding registries with vulnerability classification, impact matrices, and technical remediation blueprints.  
 
-**ModelWatch – Machine Learning Performance & Drift Monitoring**  
+**ModelWatch â€“ Machine Learning Performance & Drift Monitoring**  
 *Python, FastAPI, React, Scikit-learn, Pandas* | [Live Demo](https://model-watch-gules.vercel.app/) | [GitHub Repository](https://github.com/ManishKumar3371-sys/ModelWatch)  
 - Developed a continuous ML model monitoring portal tracking data distribution drift and statistical evaluation metrics.  
 - Implemented tabular dataset validation pipelines and integrated house price prediction regression inference.  
 
-**Study Buddy – AI-Powered Learning Assistant**  
+**Study Buddy â€“ AI-Powered Learning Assistant**  
 *React 18, Vite, Node.js, Express, Google Gemini API* | [Live Demo](https://study-bot-sandy.vercel.app/) | [GitHub Repository](https://github.com/ManishKumar3371-sys/Study-Bot)  
 - Constructed a mobile-first, responsive educational chat assistant equipped with markdown rendering and code copying.  
 - Integrated serverless backend endpoints to securely process academic queries for DSA, OS, DBMS, and system concepts.  

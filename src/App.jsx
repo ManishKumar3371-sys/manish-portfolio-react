@@ -69,24 +69,18 @@ Message: ${callRequest.message}`
     `mailto:manishpal3371@gmail.com?subject=${subject}&body=${body}`;
 };
   const skills = [
-    "Java",
-    "JavaScript",
-    "HTML",
-    "CSS",
-    "React.js",
-    "Python",
-    "FastAPI",
-    "MySQL",
-    "Scikit-learn",
-    "Pandas",
-    "Git",
-    "GitHub",
-    "VS Code",
-    "Linux",
-    "Ubuntu",
-    "Data Structures & Algorithms",
-    "OOP",
-    "DBMS",
+    // Languages
+    "Python", "Java", "JavaScript", "TypeScript", "HTML5", "CSS3", "Bash", "SQL",
+    // Frontend & Backend
+    "React.js", "Vite", "Node.js", "Express.js", "FastAPI", "Flask",
+    // AI / ML
+    "Scikit-learn", "Pandas", "NumPy", "TF-IDF NLP", "Gradient Boosting", "Gemini AI API",
+    // Databases & Tools
+    "MySQL", "SQLite", "Git", "GitHub", "Docker", "VS Code", "Postman",
+    // Security & OS
+    "Kali Linux", "Burp Suite", "OWASP Top 10", "CVSS v3.1", "Linux", "Ubuntu",
+    // Core CS
+    "Data Structures & Algorithms", "OOP", "DBMS", "REST APIs", "Cloud (Render · Vercel)",
   ];
 
   return (
@@ -144,13 +138,13 @@ Message: ${callRequest.message}`
               <span>Kumar.</span>
             </h1>
 
-            <h2>Software Engineer</h2>
+            <h2>Software Engineer · ML Engineer · Security Researcher</h2>
 
             <p className="hero-description">
-              Computer Engineering student with hands-on experience
-              in web development. I enjoy building responsive
-              applications, exploring new technologies and creating
-              practical software solutions.
+              Computer Engineering student at SPPU with hands-on experience
+              building full-stack systems, ML pipelines on clinical genomic data,
+              and cybersecurity research tools. Open to internships,
+              collaborations and research opportunities.
             </p>
 
             
@@ -202,14 +196,13 @@ Message: ${callRequest.message}`
           </h2>
 
           <p className="section-description">
-            I'm a final-year Computer Engineering student at
-            Savitribai Phule Pune University (SPPU),
-            graduate in 2027. I have hands-on experience in web
-            development through professional internships. I enjoy
-            developing responsive user interfaces, writing clean
-            code and exploring software technologies. I am
-            continuously improving my problem-solving skills and
-            working towards becoming a skilled Software Engineer.
+            I'm a Computer Engineering student at Savitribai Phule Pune University (SPPU),
+            graduating in 2027. I build full-stack production systems, apply ML to
+            real clinical genomic data (MSKCC precision oncology), and research
+            web security under the OWASP framework. Through two professional internships
+            I've shipped responsive applications and REST-integrated production UIs.
+            I'm continuously sharpening my problem-solving skills and working towards
+            becoming a well-rounded Software · ML · Security Engineer.
           </p>
         </section>
 
@@ -248,7 +241,7 @@ Message: ${callRequest.message}`
               <span className="project-number">DEC 2025 – MAR 2026</span>
             </div>
 
-            <h3>Web Development Intern</h3>
+            <h3>Software Engineering Intern</h3>
             <p>
              <a
   href="https://www.fusionloopsolution.com/"
@@ -261,16 +254,15 @@ Message: ${callRequest.message}`
             </p>
 
             <p>
-              Completed a three-month internship focused on
-              developing responsive web applications using HTML,
-              CSS and JavaScript. Worked on intuitive user
-              interfaces, improved page usability and performance,
-              and gained practical exposure to debugging,
-              application development and industry practices.
+              Full-stack web application development, responsive frontend
+              architecture, REST API integration, and modern production
+              deployment workflows using React, Node.js, and cloud hosting.
+              Gained practical exposure to agile engineering practices and
+              end-to-end software delivery.
             </p>
 
             <div className="project-tech">
-              HTML · CSS · JavaScript · Web Development
+              React · Node.js · REST APIs · HTML · CSS · JavaScript · Cloud Deployment
             </div>
           </div>
         </section>
