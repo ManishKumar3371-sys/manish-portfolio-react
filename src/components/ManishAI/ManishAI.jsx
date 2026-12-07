@@ -76,7 +76,7 @@ const PORTFOLIO_KNOWLEDGE = [
     triggers: ["contact", "email", "reach", "hire", "touch", "message", "phone"],
     reply: `### 📬 Contact Manish
 
-- **Email**: [kumarmanish99186161@gmail.com](mailto:kumarmanish99186161@gmail.com)
+- **Email**: [manishpal3371@gmail.com](mailto:manishpal3371@gmail.com)
 - **GitHub**: [github.com/ManishKumar3371-sys](https://github.com/ManishKumar3371-sys)
 - You can also scroll down to the **Get In Touch** section on this page to send a direct message!`
   },

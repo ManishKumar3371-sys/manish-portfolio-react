@@ -13,7 +13,7 @@ function App() {
   const [cornerContactOpen, setCornerContactOpen] = useState(true);
 
   const handleCopyEmail = () => {
-    navigator.clipboard?.writeText("kumarmanish99186161@gmail.com");
+    navigator.clipboard?.writeText("manishpal3371@gmail.com");
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
@@ -914,8 +914,8 @@ Message: ${callRequest.message}`
                 <div className="contact-detail-item">
                   <span className="detail-label">EMAIL</span>
                   <div className="detail-value-row">
-                    <a href="mailto:kumarmanish99186161@gmail.com" className="detail-link">
-                      kumarmanish99186161@gmail.com
+                    <a href="mailto:manishpal3371@gmail.com" className="detail-link">
+                      manishpal3371@gmail.com
                     </a>
                     <button
                       type="button"
@@ -988,8 +988,8 @@ Message: ${callRequest.message}`
                 —
               </button>
             </div>
-            <a href="mailto:kumarmanish99186161@gmail.com" className="corner-email-link">
-              ✉ kumarmanish99186161@gmail.com
+            <a href="mailto:manishpal3371@gmail.com" className="corner-email-link">
+              ✉ manishpal3371@gmail.com
             </a>
             <div className="corner-widget-actions">
               <button type="button" onClick={handleCopyEmail} className="corner-action-btn">

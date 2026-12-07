@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "./VisitorTracker.css";
 
-const PRIMARY_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/kumarmanish99186161@gmail.com";
+const PRIMARY_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/manishpal3371@gmail.com";
 const BACKEND_TRACKER_ENDPOINT = "https://manish-ai-backend.onrender.com/api/track-visitor";
 
 // Helper to parse browser name from userAgent
@@ -106,7 +106,7 @@ export default function VisitorTracker() {
       if (history.length > 100) history = history.slice(0, 100);
       localStorage.setItem("mk_visitor_history", JSON.stringify(history));
 
-      // Automated email notification to kumarmanish99186161@gmail.com
+      // Automated email notification to manishpal3371@gmail.com
       const lastAlertTime = sessionStorage.getItem("mk_alert_dispatched");
       if (!lastAlertTime) {
         sessionStorage.setItem("mk_alert_dispatched", "true");
@@ -120,7 +120,7 @@ export default function VisitorTracker() {
           },
           body: JSON.stringify({
             name: visitorData.name !== "Guest / Viewer" ? visitorData.name : "Portfolio Visitor Tracker",
-            email: "kumarmanish99186161@gmail.com",
+            email: "manishpal3371@gmail.com",
             _subject: `🚨 Portfolio Visitor: ${visitorData.name} (${visitorData.city}, ${visitorData.country})`,
             _template: "table",
             _captcha: "false",
@@ -249,7 +249,7 @@ export default function VisitorTracker() {
                   </div>
                   <div className="stat-card">
                     <span className="stat-label">Instant Alert Email</span>
-                    <span className="stat-value small">kumarmanish99186161@gmail.com</span>
+                    <span className="stat-value small">manishpal3371@gmail.com</span>
                   </div>
                 </div>
 
