@@ -43,7 +43,15 @@ const PORTFOLIO_KNOWLEDGE = [
    - [Live Demo](https://personalised-cancer-treatment-ml.onrender.com) · [GitHub](https://github.com/ManishKumar3371-sys/personalised-cancer-treatment-ml)
 
 5. **ModelWatch**:
-   - ML model monitoring platform for dataset validation, data drift detection, and house price prediction.`
+   - ML model monitoring platform for dataset validation, data drift detection, and house price prediction.
+   - [Live Demo](https://model-watch-gules.vercel.app/) · [GitHub](https://github.com/ManishKumar3371-sys/ModelWatch)
+
+6. **SkillGraph AI**:
+   - Full-stack career & skill gap intelligence platform with NetworkX DAG skill graphs, AI resume parsing, and mock interviews.
+   - [GitHub](https://github.com/ManishKumar3371-sys/skillgraph-ai)
+
+7. **ElectionScan AI & Beyond The Noise**:
+   - Civic tech OCR election poster scanner ([GitHub](https://github.com/ManishKumar3371-sys/ElectionScan-AI)) and minimalist journalism platform ([Live Demo](https://manishkumar3371-sys.github.io/simmi-diwakar-beyond-the-noise/)).`
   },
   {
     triggers: ["experience", "intern", "internship", "job", "worked", "company"],

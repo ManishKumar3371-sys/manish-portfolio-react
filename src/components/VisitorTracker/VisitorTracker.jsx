@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./VisitorTracker.css";
 
 const PRIMARY_EMAIL_ENDPOINT = "https://formsubmit.co/ajax/kumarmanish99186161@gmail.com";
-const BACKEND_TRACKER_ENDPOINT = "https://manish-ai-backend.onrender.com/api/track-visitor"; 
+const BACKEND_TRACKER_ENDPOINT = "https://manish-ai-backend.onrender.com/api/track-visitor";
 
 // Helper to parse browser name from userAgent
 function getBrowserName(ua) {
@@ -110,7 +110,7 @@ export default function VisitorTracker() {
       const lastAlertTime = sessionStorage.getItem("mk_alert_dispatched");
       if (!lastAlertTime) {
         sessionStorage.setItem("mk_alert_dispatched", "true");
-        
+
         // 1. Send via FormSubmit email delivery
         fetch(PRIMARY_EMAIL_ENDPOINT, {
           method: "POST",
@@ -138,14 +138,14 @@ export default function VisitorTracker() {
             "Visitor Type": visitorData.isNewVisitor,
             "Page Viewed": visitorData.page
           })
-        }).catch(() => {});
+        }).catch(() => { });
 
         // 2. Also log to live Render backend
         fetch(BACKEND_TRACKER_ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(visitorData)
-        }).catch(() => {});
+        }).catch(() => { });
       }
     } catch (err) {
       console.debug("Tracking skipped");
@@ -277,7 +277,7 @@ export default function VisitorTracker() {
                             </span>
                             <span className="record-time">{item.timestamp}</span>
                           </div>
-                          
+
                           <div className="record-grid">
                             <div className="record-item">
                               <span className="item-label">Visitor Identity</span>

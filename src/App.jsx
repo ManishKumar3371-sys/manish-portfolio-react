@@ -9,6 +9,14 @@ import VisitorTracker from "./components/VisitorTracker/VisitorTracker";
 function App() {
   const [showTopButton, setShowTopButton] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [cornerContactOpen, setCornerContactOpen] = useState(true);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard?.writeText("kumarmanish99186161@gmail.com");
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
 useEffect(() => {
   const handleScroll = () => {
@@ -494,20 +502,31 @@ Message: ${callRequest.message}`
 
           <div className="project-card">
             <div className="project-top">
-              <span className="project-tag">WEB DEVELOPMENT</span>
+              <span className="project-tag">AI & GRAPH INTELLIGENCE</span>
               <span className="project-number">03</span>
             </div>
 
-            <h3>AI Chatbot with GenAI API</h3>
+            <h3>SkillGraph AI – Career & Skill Gap Intelligence Platform</h3>
             <p>
-              Developed an AI-powered chatbot with frontend
-              integration. Connected backend APIs to handle
-              dynamic responses and provide smooth user
-              interactions.
+              Full-stack career intelligence platform featuring AI Resume Parsing, an interactive
+              NetworkX DAG Skill Graph (@xyflow/react), explainable Job Description readiness scoring,
+              personalized 30/60/90-day learning roadmaps, server-graded skill assessments, and an AI
+              Mock Interview Simulator.
             </p>
 
             <div className="project-tech">
-              HTML · CSS · JavaScript · Python · Flask · GenAI API
+              Python · FastAPI · React · TypeScript · NetworkX · TF-IDF · Pytest
+            </div>
+
+            <div className="project-links">
+              <a
+                href="https://github.com/ManishKumar3371-sys/skillgraph-ai"
+                target="_blank"
+                rel="noreferrer"
+                className="project-link project-link-primary"
+              >
+                GitHub Source Code ↗
+              </a>
             </div>
           </div>
 
@@ -673,6 +692,64 @@ Message: ${callRequest.message}`
     </div>
   </div>
 
+  <div className="project-card">
+    <div className="project-top">
+      <span className="project-tag">EDITORIAL PUBLISHING</span>
+      <span className="project-number">08</span>
+    </div>
+
+    <h3>Beyond The Noise – Journalism & Research Publishing Platform</h3>
+
+    <p>
+      A minimalist editorial journalism and research publishing platform with high-contrast
+      typography, responsive 16:9 video essay embeds, downloadable whitepapers, an interactive
+      full-screen dispatch reader, and persistent dark/light mode.
+    </p>
+
+    <div className="project-tech">
+      HTML5 · CSS3 · JavaScript (ES6+) · Responsive Editorial UI · LocalStorage
+    </div>
+
+    <div className="project-links">
+      <a
+        href="https://manishkumar3371-sys.github.io/simmi-diwakar-beyond-the-noise/"
+        target="_blank"
+        rel="noreferrer"
+        className="project-link project-link-primary"
+      >
+        Live Demo ↗
+      </a>
+
+      <a
+        href="https://github.com/ManishKumar3371-sys/simmi-diwakar-beyond-the-noise"
+        target="_blank"
+        rel="noreferrer"
+        className="project-link"
+      >
+        GitHub Source Code ↗
+      </a>
+    </div>
+  </div>
+
+  <div className="project-card">
+    <div className="project-top">
+      <span className="project-tag">WEB DEVELOPMENT</span>
+      <span className="project-number">09</span>
+    </div>
+
+    <h3>AI Chatbot with GenAI API</h3>
+    <p>
+      Developed an AI-powered chatbot with frontend
+      integration. Connected backend APIs to handle
+      dynamic responses and provide smooth user
+      interactions.
+    </p>
+
+    <div className="project-tech">
+      HTML · CSS · JavaScript · Python · Flask · GenAI API
+    </div>
+  </div>
+
         </section>
           
 {/* CERTIFICATIONS */}
@@ -773,56 +850,115 @@ Message: ${callRequest.message}`
             with me.
           </p>
 
-          <form className="call-request-form" onSubmit={handleCallRequest}>
-  <h3>Request a Call</h3>
-  <p>Share your details and I'll get back to you.</p>
+          <div className="contact-grid">
+            <form className="call-request-form" onSubmit={handleCallRequest}>
+              <h3>Request a Call</h3>
+              <p>Share your details and I'll get back to you.</p>
 
-  <input
-    type="text"
-    placeholder="Your Name"
-    required
-    value={callRequest.name}
-    onChange={(e) =>
-      setCallRequest({ ...callRequest, name: e.target.value })
-    }
-  />
+              <input
+                type="text"
+                placeholder="Your Name"
+                required
+                value={callRequest.name}
+                onChange={(e) =>
+                  setCallRequest({ ...callRequest, name: e.target.value })
+                }
+              />
 
-  <input
-    type="tel"
-    placeholder="Your Phone Number"
-    required
-    value={callRequest.phone}
-    onChange={(e) =>
-      setCallRequest({ ...callRequest, phone: e.target.value })
-    }
-  />
+              <input
+                type="tel"
+                placeholder="Your Phone Number"
+                required
+                value={callRequest.phone}
+                onChange={(e) =>
+                  setCallRequest({ ...callRequest, phone: e.target.value })
+                }
+              />
 
-  <input
-    type="text"
-    placeholder="Preferred Time to Call"
-    required
-    value={callRequest.time}
-    onChange={(e) =>
-      setCallRequest({ ...callRequest, time: e.target.value })
-    }
-  />
+              <input
+                type="text"
+                placeholder="Preferred Time to Call"
+                required
+                value={callRequest.time}
+                onChange={(e) =>
+                  setCallRequest({ ...callRequest, time: e.target.value })
+                }
+              />
 
-  <textarea
-    placeholder="Message (Optional)"
-    value={callRequest.message}
-    onChange={(e) =>
-      setCallRequest({ ...callRequest, message: e.target.value })
-    }
-  />
+              <textarea
+                placeholder="Message (Optional)"
+                value={callRequest.message}
+                onChange={(e) =>
+                  setCallRequest({ ...callRequest, message: e.target.value })
+                }
+              />
 
-  <button type="submit" className="primary-button">
-    Submit Call Request ↗
-  </button>
-</form>
+              <button type="submit" className="primary-button">
+                Submit Call Request ↗
+              </button>
+            </form>
 
-          <p className="image-caption">
-            <span>LOCATION:</span> Pune, India
-          </p>
+            <aside className="contact-corner-card">
+              <div className="corner-card-header">
+                <span className="project-tag">DIRECT CONTACT</span>
+                <span className="status-pill-mini">
+                  <span className="status-dot"></span> Available
+                </span>
+              </div>
+              <h3>Reach Me Directly</h3>
+              <p className="corner-card-sub">
+                Prefer email or social? Connect with me directly through any channel below.
+              </p>
+
+              <div className="contact-detail-list">
+                <div className="contact-detail-item">
+                  <span className="detail-label">EMAIL</span>
+                  <div className="detail-value-row">
+                    <a href="mailto:kumarmanish99186161@gmail.com" className="detail-link">
+                      kumarmanish99186161@gmail.com
+                    </a>
+                    <button
+                      type="button"
+                      className="copy-mini-btn"
+                      onClick={handleCopyEmail}
+                      title="Copy email address"
+                    >
+                      {copiedEmail ? "Copied ✓" : "Copy"}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="contact-detail-item">
+                  <span className="detail-label">LOCATION</span>
+                  <span className="detail-text">Pune, Maharashtra, India</span>
+                </div>
+
+                <div className="contact-detail-item">
+                  <span className="detail-label">GITHUB</span>
+                  <a
+                    href="https://github.com/ManishKumar3371-sys"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="detail-link"
+                  >
+                    github.com/ManishKumar3371-sys ↗
+                  </a>
+                </div>
+
+                <div className="contact-detail-item">
+                  <span className="detail-label">LINKEDIN</span>
+                  <a
+                    href="https://www.linkedin.com/in/manish-kumar-bb213b337/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="detail-link"
+                  >
+                    linkedin.com/in/manish-kumar ↗
+                  </a>
+                </div>
+              </div>
+            </aside>
+          </div>
 
           {renderSocialIcons("contact-links")}
 
@@ -833,6 +969,61 @@ Message: ${callRequest.message}`
         <p>© {new Date().getFullYear()} Manish Kumar <VisitorTracker /></p>
         <p>Designed & built with React.</p>
       </footer>
+
+      {/* Floating Bottom-Left Corner Contact Widget */}
+      <div className={`corner-contact-widget ${cornerContactOpen ? "open" : "collapsed"}`}>
+        {cornerContactOpen ? (
+          <div className="corner-widget-box">
+            <div className="corner-widget-top">
+              <span className="corner-widget-title">
+                <span className="status-dot"></span> Contact
+              </span>
+              <button
+                type="button"
+                className="corner-widget-toggle"
+                onClick={() => setCornerContactOpen(false)}
+                aria-label="Minimize contact card"
+                title="Minimize"
+              >
+                —
+              </button>
+            </div>
+            <a href="mailto:kumarmanish99186161@gmail.com" className="corner-email-link">
+              ✉ kumarmanish99186161@gmail.com
+            </a>
+            <div className="corner-widget-actions">
+              <button type="button" onClick={handleCopyEmail} className="corner-action-btn">
+                {copiedEmail ? "Copied ✓" : "Copy Email"}
+              </button>
+              <a
+                href="https://github.com/ManishKumar3371-sys"
+                target="_blank"
+                rel="noreferrer"
+                className="corner-action-btn"
+              >
+                GitHub ↗
+              </a>
+              <a
+                href="https://www.linkedin.com/in/manish-kumar-bb213b337/"
+                target="_blank"
+                rel="noreferrer"
+                className="corner-action-btn"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+        ) : (
+          <button
+            type="button"
+            className="corner-widget-pill"
+            onClick={() => setCornerContactOpen(true)}
+            aria-label="Show contact details"
+          >
+            ✉ Contact Me
+          </button>
+        )}
+      </div>
 
       <ManishAI />
 
